@@ -1,7 +1,12 @@
 /*!
  * \file   headers/RobinBC.hxx
  * \brief  Definition of the Robin boundary condition and its nonlinear form
- * integrator. \author Julien Rigal \date   22/07/2026
+ * integrator.
+ * \author Julien Rigal
+ * \date   22/07/2026
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
  */
 
 #ifndef MFEM_MGIS_ROBIN_BC_HXX

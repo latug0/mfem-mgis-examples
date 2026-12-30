@@ -2,6 +2,9 @@
  * \file   CheckResultantForce.hxx
  * \brief  comparison of the resultant force on the upper boundary to
  * reference values
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
  */
 
 #ifndef LIB_SSNA303_3D_CHECKRESULTANTFORCE_HXX

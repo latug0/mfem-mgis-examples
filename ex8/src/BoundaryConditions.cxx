@@ -1,3 +1,12 @@
+/*!
+ * \file   src/BoundaryConditions.cxx
+ * \brief  Implementation of the boundary conditions of the thermomechanical
+ * simulation
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
+ */
+
 #include "../headers/BoundaryConditions.hxx"
 #include <memory>
 #include <vector>
