@@ -35,13 +35,13 @@ class FieldUpdaterModel : public mfem_mgis::ModelBase {
 
  public:
   FieldUpdaterModel(mfem_mgis::Context& ctx,
-                    const mfem_mgis::MeshDiscretization& mesh,
+                    const mfem_mgis::FiniteElementSpacesManager& manager,
                     std::shared_ptr<std::vector<mfem_mgis::real>> pow0,
                     std::shared_ptr<std::vector<mfem_mgis::real>> pow1,
                     std::function<double(double)> history_func,
                     mfem::GridFunction* u,
                     const mfem::Vector* u_true)
-      : mfem_mgis::ModelBase(ctx, mesh),
+      : mfem_mgis::ModelBase(ctx, manager),
         Pow_s0(pow0),
         Pow_s1(pow1),
         power_history(history_func),

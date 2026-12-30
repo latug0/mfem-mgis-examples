@@ -8,7 +8,7 @@
 #define MFEM_MGIS_ROBIN_BC_HXX
 
 #include <memory>
-#include "MFEMMGIS/AbstractBoundaryCondition.hxx"
+#include "MFEMMGIS/BoundaryConditions/BoundaryConditionBase.hxx"
 #include "MFEMMGIS/FiniteElementDiscretization.hxx"
 #include "mfem.hpp"
 
@@ -65,7 +65,7 @@ namespace mfem_mgis {
   /*!
    * \brief class used to simplify the definition of Robin boundary conditions.
    */
-  class RobinBC : public AbstractBoundaryCondition {
+  class RobinBC : public BoundaryConditionBase {
    public:
     /*!
      * \brief constructor
@@ -83,6 +83,17 @@ namespace mfem_mgis {
 
     //! \brief destructor
     ~RobinBC() override;
+
+    /*!
+     * \brief return the loading evolution manager the boundary condition is
+     * bound to
+     * \return the manager, empty if the boundary condition is not bound to a
+     * problem
+     */
+    [[nodiscard]] OptionalReference<const LoadingEvolutionManager>
+    getLoadingEvolutionManager() const noexcept override {
+      return nullptr;
+    }  // end of getLoadingEvolutionManager
 
     [[nodiscard]] bool setup(Context&,
                              const real,

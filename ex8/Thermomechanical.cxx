@@ -118,28 +118,43 @@ int main(int argc, char* argv[]) {
                       {"Parallel", true}}) |
               or_die;
 
+  auto ps = mfem_mgis::construct<mfem_mgis::PhysicalSystem>(
+                ctx, mesh,
+                mfem_mgis::Parameters{{"FiniteElementFamily", "H1"},
+                                      {"FiniteElementOrder", p.order}}) |
+            or_die;
+  const auto manager = ps.getFiniteElementSpacesManager();
+
+  auto heat_transfer_problem =
+      std::make_shared<mfem_mgis::NonLinearEvolutionProblem>(
+          mfem_mgis::construct<mfem_mgis::NonLinearEvolutionProblem>(
+              ctx, manager,
+              mfem_mgis::Parameters{{"Hypothesis", "Tridimensional"},
+                                    {"UnknownsSize", 1}}) |
+          or_die);
+
+  auto mechanics_problem =
+      std::make_shared<mfem_mgis::NonLinearEvolutionProblem>(
+          mfem_mgis::construct<mfem_mgis::NonLinearEvolutionProblem>(
+              ctx, manager,
+              mfem_mgis::Parameters{{"Hypothesis", "Tridimensional"},
+                                    {"UnknownsSize", 3}}) |
+          or_die);
+
   auto heat_transfer_model =
       mfem_mgis::make_shared<mfem_mgis::NonLinearModel>(
-          ctx, mesh,
-          mfem_mgis::Parameters{{"FiniteElementFamily", "H1"},
-                                {"FiniteElementOrder", p.order},
-                                {"Hypothesis", "Tridimensional"},
-                                {"UnknownsSize", 1},
-                                {"Name", "Thermal"}}) |
+          ctx, heat_transfer_problem) |
       or_die;
+  heat_transfer_model->setName("Thermal");
 
   auto mechanics_model =
       mfem_mgis::make_shared<mfem_mgis::NonLinearModel>(
-          ctx, mesh,
-          mfem_mgis::Parameters{{"FiniteElementFamily", "H1"},
-                                {"FiniteElementOrder", p.order},
-                                {"Hypothesis", "Tridimensional"},
-                                {"UnknownsSize", 3},
-                                {"Name", "Mechanics"}}) |
+          ctx, mechanics_problem) |
       or_die;
+  mechanics_model->setName("Mechanics");
 
-  auto& heat_transfer = heat_transfer_model->getProblem();
-  auto& mechanics = mechanics_model->getProblem();
+  auto& heat_transfer = *heat_transfer_problem;
+  auto& mechanics = *mechanics_problem;
 
   heat_transfer.setSolverParameters(ctx, {{"VerbosityLevel", 2},
                                           {"RelativeTolerance", 1e-6},
@@ -186,11 +201,9 @@ int main(int argc, char* argv[]) {
         or_die;
   }
 
-  auto ps = mfem_mgis::construct<mfem_mgis::PhysicalSystem>(ctx, mesh) | or_die;
-
-  auto c =
-      mfem_mgis::make_shared<mfem_mgis::IterativeCouplingScheme>(ctx, mesh) |
-      or_die;
+  auto c = mfem_mgis::make_shared<mfem_mgis::IterativeCouplingScheme>(
+               ctx, manager) |
+           or_die;
   auto criterion =
       mfem_mgis::make_shared<mfem_mgis::FirstIterationConvergenceCriterion>(
           ctx);
@@ -199,7 +212,7 @@ int main(int argc, char* argv[]) {
   c->addConvergenceCriterion(ctx, criterion) | or_die;
 
   auto updater_model = std::make_shared<FieldUpdaterModel>(
-      ctx, mesh, setup.fields[0].Pow_s0_sw, setup.fields[0].Pow_s1_sw,
+      ctx, manager, setup.fields[0].Pow_s0_sw, setup.fields[0].Pow_s1_sw,
       power_history, &u_mech, &mechanics.getUnknowns(mfem_mgis::ets));
 
   c->addModel(ctx, updater_model) | or_die;
