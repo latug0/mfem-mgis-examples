@@ -44,7 +44,12 @@ void apply_boundary_conditions(
         ctx, mfem_mgis::make_unique<
                  mfem_mgis::UniformImposedPressureBoundaryCondition>(
                  ctx, mechanics.getFiniteElementDiscretization(), surface_id,
-                 [p](const auto) noexcept { return p.water_pressure; }) |
+                 [p](const auto) noexcept { return p.water_pressure; },
+                 // small strain hypothesis: the pressure is applied along the
+                 // normals of the boundary in the initial configuration and
+                 // does not follow the deformation, which is what the
+                 // reference statistics were computed with
+                 true) |
                  or_die) |
         or_die;
 
