@@ -65,3 +65,5 @@ For an installation on a supercomputer without internet please follow the proced
 The examples are distributed under the [LGPL-3.0](LICENSE) license.
 
 Copyright (C) 2021-present CEA.
+
+This license does not cover the scripts of `ex7/script_merope`, adapted from the examples of Mérope and subject to [its own license](https://github.com/MarcJos/Merope/blob/main/Licence.txt).
