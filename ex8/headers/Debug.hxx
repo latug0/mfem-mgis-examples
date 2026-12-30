@@ -1,3 +1,12 @@
+/*!
+ * \file   headers/Debug.hxx
+ * \brief  Computation, display and check of the statistics of the physical
+ * fields
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
+ */
+
 #pragma once
 
 #include <map>

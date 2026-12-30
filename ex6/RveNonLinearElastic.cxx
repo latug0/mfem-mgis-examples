@@ -12,6 +12,9 @@
  *
  *   gmsh -3 inclusions_49.geo
  *   ./rve --mesh inclusions_49.msh --no-check
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
  */
 
 #include <array>

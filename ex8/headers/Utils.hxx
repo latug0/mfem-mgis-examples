@@ -1,3 +1,12 @@
+/*!
+ * \file   headers/Utils.hxx
+ * \brief  Utility functions: linear solvers, post-processings, memory footprint
+ * and mesh information
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
+ */
+
 #pragma once
 
 #include <string>

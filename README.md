@@ -59,3 +59,9 @@ For an installation on a supercomputer without internet please follow the proced
 | Rve-elastic | Periodic Representative Volume Element (RVE) made of two materials with a Saint Venant-Kirchhoff hyperelastic behaviour under an imposed macroscopic deformation gradient: a two-layer cube, or spherical inclusions. | ex6 |
 | Mox2        | Representative Volume Element (RVE) of a mixed oxide fuel: elastic inclusions in a viscoplastic matrix under an imposed macroscopic strain. More information in ex7/README.md | ex7 |
 | RJH plate   | Thermomechanical simulation of one ring of a RJH fuel assembly. The fuel is U3Si2, the cladding and stiffeners are ALFENI. The heat transfer is non-linear with convective boundary conditions. The mechanics is in finite strain with thermal expansion, irradiation creep, swelling and plasticity. Both are strongly coupled at each time step. More information in ex8/README.md | ex8 |
+
+## License
+
+The examples are distributed under the [LGPL-3.0](LICENSE) license.
+
+Copyright (C) 2021-present CEA.

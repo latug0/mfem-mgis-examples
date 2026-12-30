@@ -1,3 +1,12 @@
+/*!
+ * \file   Thermomechanical.cxx
+ * \brief  Thermomechanical simulation of a RJH fuel assembly, see the README.md
+ * file
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
+ */
+
 #include <cmath>
 #include <string>
 #include <vector>

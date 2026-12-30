@@ -1,7 +1,12 @@
 /*!
  * \file   RobinBC.cxx
  * \brief  Implementation of the Robin boundary condition and its nonlinear form
- * integrator. \author Julien Rigal \date   22/07/2026
+ * integrator.
+ * \author Julien Rigal
+ * \date   22/07/2026
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
  */
 
 #include "../headers/RobinBC.hxx"

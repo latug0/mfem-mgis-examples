@@ -7,6 +7,9 @@
  * linear and exactly represented by the finite element solution:
  *
  *   T(x) = T0 + a x, with a = -h (T0 - Tinf) / (k + h L)
+ * \copyright Copyright (C) 2021-present CEA.
+ * Use, modification and distribution are subject to the GNU Lesser General
+ * Public License (LGPL), Version 3.0. (See accompanying file LICENSE)
  */
 
 #include <span>
